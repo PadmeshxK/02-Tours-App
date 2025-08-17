@@ -1,0 +1,333 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+:root {
+  --lines: 6; /* visible lines when collapsed */
+  --lh: 1.45; /* line-height (in em) */
+  --fade-h: 3rem; /* gradient fade height */
+  --transition: 420ms;
+  --br: 6px;
+  --primary: #10b981; /* your base */
+  --primary-600: #0ea46f; /* slightly darker */
+  --primary-700: #059669; /* darker accent */
+  --accent-ghost: rgba(255, 255, 255, 0.12);
+  --btn-h: 44px;
+  --radius: 8px;
+  --text-light: #fff;
+}
+
+body {
+  background-color: rgb(247, 247, 247);
+  padding: 64px 0;
+}
+
+main{
+  max-width: 1200px;
+  margin:0 auto;
+  
+}
+main .heading {
+  text-align: center;
+}
+
+.line {
+  margin: 0 auto;
+  display: block;
+  width: 112px;
+  height: 4px;
+  background-color: #10b981;
+  margin-bottom: 32px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.card {
+  /* border: 2px solid red; */
+  background-color: white;
+  width: 350px;
+  flex: 0 0 auto;
+  border-radius: var(--br);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06),
+    /* subtle base shadow */ 0 8px 16px rgba(0, 0, 0, 0.08),
+    /* soft spread */ 0 16px 32px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08), 0 12px 24px rgba(0, 0, 0, 0.12),
+    0 20px 40px rgba(0, 0, 0, 0.16);
+}
+
+.card .img-contain {
+  position: relative;
+  /* border:2px solid red; */
+  height: 320px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.img-contain img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-top-left-radius: var(--br);
+  border-top-right-radius: var(--br);
+}
+
+.img-contain span {
+  position: absolute;
+  background: #10b981;
+  color: white;
+  padding: 4px 8px;
+  right: 0;
+  top: 0;
+  border-top-right-radius: var(--br);
+}
+
+.card h3 {
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: capitalize;
+  margin-bottom: 15px;
+  margin-left: 24px;
+  margin-right: 24px;
+}
+
+.card p {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  margin: 0 24px;
+}
+
+.tour-info-wrapper {
+  max-height: calc(var(--lines) * var(--lh) * 1em); /* collapsed height */
+  overflow: hidden;
+  position: relative;
+  transition: max-height var(--transition) cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity calc(var(--transition) / 1.2) ease;
+  opacity: 1;
+}
+
+.tour-info {
+  margin: 0 0 0.5rem 0;
+  line-height: var(--lh);
+  transform-origin: top left;
+  padding-right: 0.25rem; /* room for fade */
+}
+
+.tour-info-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--fade-h);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), white 55%);
+  transition: opacity 220ms ease;
+  opacity: 1;
+}
+
+.tour-info-wrapper.open {
+  max-height: 2000px; /* big enough for most content; keeps transition smooth */
+}
+.tour-info-wrapper.open::after {
+  opacity: 0; /* hide fade when expanded */
+}
+
+/* optional micro animation for the paragraph when opening */
+.tour-info-wrapper.open .tour-info {
+  /* tiny upward motion on expand for polish */
+  animation: settleIn 500ms both;
+}
+
+@keyframes settleIn {
+  from {
+    transform: translateY(-6px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* toggle button styling */
+.toggle-info {
+  background: none;
+  border: none;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: #10b981;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transform-origin: center;
+  transition: transform 200ms ease;
+  margin-left: 24px;
+  margin-bottom: 20px;
+}
+
+/* icon rotate/scale */
+.toggle-info .icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  line-height: 1.25rem;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 0.85rem;
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), background 260ms;
+  transform: rotate(0deg) scale(1);
+}
+
+/* when open, change icon look */
+.toggle-info.open .icon {
+  transform: rotate(90deg) scale(1.05);
+  background: rgba(11, 102, 255, 0.08);
+}
+
+.not-interested {
+  margin: 0 24px;
+  margin-bottom: 30px;
+  width: calc(100% - 48px);
+  height: var(--btn-h);
+  padding: 0 22px;
+  border-radius: var(--radius);
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--primary-700);
+  font-weight: 700;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+  background-color: #fff;
+  box-shadow: 0 6px 18px rgba(5, 22, 26, 0.06),
+    0 1px 0 rgba(0, 0, 0, 0.03) inset;
+  /* slower, smoother transitions and hint for compositor */
+  transition: transform 450ms cubic-bezier(0.22, 0.9, 0.35, 1),
+    box-shadow 450ms cubic-bezier(0.22, 0.9, 0.35, 1),
+    background-position 700ms cubic-bezier(0.22, 0.9, 0.35, 1), color 220ms ease;
+  will-change: transform, box-shadow, background-position;
+  transform: translateZ(0);
+}
+
+.not-interested:hover {
+  transform: translateY(-2px); /* smaller lift */
+  color: var(--text-light);
+  background: linear-gradient(
+    120deg,
+    var(--primary) 0%,
+    var(--primary-600) 55%,
+    var(--primary-700) 100%
+  );
+  background-position: 100% 0;
+  box-shadow: 0 12px 30px rgba(6, 30, 24, 0.14);
+}
+
+/* glossy sheen: slower and less aggressive */
+.not-interested::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% 0 -10%;
+  height: 200%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.03)
+  );
+  transform: rotate(18deg) translateX(-150%);
+  transition: transform 1100ms cubic-bezier(0.22, 0.9, 0.35, 1),
+    opacity 420ms ease;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.95;
+}
+.not-interested:hover::before {
+  transform: rotate(18deg) translateX(220%);
+}
+
+/* subtle inner border highlight */
+.not-interested::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+/* focus & active (so active feels immediate but not jarring) */
+.not-interested:focus {
+  outline: 3px solid rgba(16, 185, 129, 0.12);
+  outline-offset: 3px;
+}
+.not-interested:active {
+  transform: translateY(-1px) scale(0.998);
+  transition-duration: 160ms; /* snappier on actual press */
+}
+
+/* ripple: slightly longer, softer fade */
+.not-interested .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  animation: rip 760ms cubic-bezier(0.22, 0.9, 0.35, 1);
+}
+@keyframes rip {
+  to {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .not-interested,
+  .not-interested::before,
+  .not-interested .ripple {
+    transition: none;
+    animation: none;
+  }
+}
+
+.flex-container {
+  display: flex;
+  margin: 0 auto;
+  width: 100%;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.refresh {
+  display: block;
+  width: auto;
+  margin: 0 auto;
+}
